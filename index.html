@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090d"><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg">
+<title>VIBE PLAYER</title>
+<style>
+:root{color-scheme:dark;--bg:#09090d;--p:#161620;--p2:#211d2b;--line:#302d3b;--muted:#9895a6;--txt:#f7f5fb;--a:#c4a8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#302344,transparent 48%),var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:120px}
+main{max-width:780px;margin:auto;padding:20px 16px}header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 30px}.brand{display:flex;gap:11px;align-items:center}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#e1d0ff,#8157ee);display:grid;place-items:center;color:#151020;font-size:26px}.brand b{letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
+h1{font-size:36px;line-height:1.04;margin:8px 0}.sub{color:var(--muted);font-size:13px;line-height:1.5}.search{display:flex;gap:8px;margin:22px 0 12px}.search input{flex:1;min-width:0;background:var(--p);border:1px solid var(--line);border-radius:14px;padding:15px;color:white;outline:none}.btn{border:0;border-radius:13px;padding:13px 15px;background:var(--a);color:#171020;font-weight:800}.btn.secondary{background:var(--p2);color:#eee;border:1px solid var(--line)}.tabs{display:flex;gap:8px;overflow:auto;margin:22px 0}.tab{border:0;background:var(--p);color:var(--muted);padding:10px 14px;border-radius:12px;white-space:nowrap}.tab.active{background:#342949;color:#f1e8ff;border:1px solid #5b4975}
+.head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}.head h2{font-size:17px;margin:0}.track{display:flex;align-items:center;gap:11px;padding:10px;border-radius:14px}.art{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,#392d4d,#1c1a25);display:grid;place-items:center;color:var(--a);font-size:22px;flex-shrink:0}.meta{flex:1;min-width:0}.meta b,.meta small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta b{font-size:13px}.meta small{font-size:11px;color:var(--muted);margin-top:5px}.track button{background:var(--p2);border:1px solid var(--line);color:#eee;border-radius:10px;padding:9px}
+.panel{padding:16px;background:linear-gradient(135deg,#201b2b,#14141c);border:1px solid var(--line);border-radius:17px;margin:14px 0}.notice{font-size:12px;color:#b9b3c5;line-height:1.6}.notice b{color:#e5d9ff}.empty{padding:30px 15px;text-align:center;background:var(--p);border:1px solid var(--line);border-radius:16px;color:var(--muted);font-size:13px;line-height:1.6}
+.player{position:fixed;bottom:0;left:0;right:0;background:#171720f2;backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:12px 15px calc(12px + env(safe-area-inset-bottom))}.playerin{max-width:780px;margin:auto;display:flex;align-items:center;gap:12px}.player .art{width:46px;height:46px}.player .meta b{font-size:12px}.player .meta small{font-size:10px}.player button{background:var(--a);color:#171020;border:0;border-radius:50%;width:40px;height:40px;font-size:17px}
+input:focus{border-color:#8065b1!important}
+@media(min-width:650px){main{padding:28px 24px}h1{font-size:44px}}
+</style></head>
+<body><main>
+<header><div class="brand"><div class="logo">♫</div><div><b>VIBE PLAYER</b><small>YOUR MUSIC SPACE</small></div></div><span style="color:var(--a);font-size:11px">BETA</span></header>
+<div style="color:var(--a);font-size:11px;letter-spacing:2px;font-weight:800">MUSIC, YOUR WAY</div>
+<h1>Твоя музыка.<br>Твой ритм.</h1>
+<p class="sub">Единый музыкальный интерфейс. Подключение каталога Zaycev.net будет активировано после получения официальной API-документации и учётных данных.</p>
+<div class="search"><input id="q" placeholder="Название песни или исполнитель"><button class="btn" id="search">Найти</button></div>
+<div class="panel notice"><b>Режим разработки</b><br>Интерфейс и серверный каркас готовы. Реальный поиск и аудиопоток пока не подключены: у проекта ещё нет официальных API-адресов, схем ответов и ключа доступа. Демонстрационные данные не выдаются за настоящие результаты каталога.</div>
+<nav class="tabs"><button class="tab active" data-tab="search">Поиск</button><button class="tab" data-tab="favorites">Избранное</button><button class="tab" data-tab="lists">Плейлисты</button></nav>
+<div class="head"><h2 id="heading">Поиск музыки</h2><span id="status" class="sub">Ожидание запроса</span></div>
+<section id="results"><div class="empty">Введи название композиции. Когда API будет подключён, здесь появятся реальные результаты каталога.</div></section>
+<div class="panel"><b>Что уже предусмотрено</b><p class="notice">Поиск · карточки треков · очередь · встроенный аудиоплеер · избранное · плейлисты · серверный API-прокси · защищённое хранение ключа на сервере.</p></div>
+</main>
+<div class="player"><div class="playerin"><div class="art">♫</div><div class="meta"><b id="now">Ничего не воспроизводится</b><small id="artist">Ожидает подключения каталога</small></div><button id="toggle" aria-label="Воспроизвести">▶</button></div></div>
+<audio id="audio" preload="none"></audio>
+<script>
+const $=s=>document.querySelector(s), audio=$('#audio');
+let favorites=JSON.parse(localStorage.getItem('vibe_favs')||'[]'),lists=JSON.parse(localStorage.getItem('vibe_lists')||'[]'),view='search',current=null;
+function save(){localStorage.setItem('vibe_favs',JSON.stringify(favorites));localStorage.setItem('vibe_lists',JSON.stringify(lists))}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function search(){let q=$('#q').value.trim();if(!q)return;$('#status').textContent='Запрос к серверу…';$('#results').innerHTML='<div class="empty">Проверяем подключение…</div>';try{let r=await fetch('/api/search?q='+encodeURIComponent(q));let d=await r.json();if(!r.ok)throw Error(d.message||'API not configured');renderTracks(d.tracks||[])}catch(e){$('#status').textContent='API пока не подключён';$('#results').innerHTML='<div class="empty"><b>Каталог ещё не подключён</b>'+esc(e.message)+'<br><br>Добавим реальные результаты, когда будут официальные API-данные Zaycev.net.</div>'}}
+function renderTracks(items){$('#status').textContent=items.length+' результатов';$('#results').innerHTML=items.length?items.map(t=>`<div class="track"><div class="art">♫</div><div class="meta"><b>${esc(t.title)}</b><small>${esc(t.artist||'')}</small></div><button data-play="${esc(t.id)}">▶</button><button data-fav="${esc(t.id)}">♡</button></div>`).join(''):'<div class="empty">Ничего не найдено</div>'}
+$('#search').onclick=search;$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+$('#results').addEventListener('click',async e=>{let b=e.target.closest('button');if(!b)return;let id=b.dataset.play||b.dataset.fav;if(b.dataset.fav){if(!favorites.includes(id))favorites.push(id);save();b.textContent='♥';return}if(b.dataset.play){try{let r=await fetch('/api/track/'+encodeURIComponent(id));let d=await r.json();if(!r.ok)throw Error(d.message);if(!d.streamUrl)throw Error('No authorized stream URL');audio.src=d.streamUrl;await audio.play();$('#now').textContent=d.title||'Воспроизведение';$('#artist').textContent=d.artist||''}catch(err){alert('Воспроизведение пока недоступно: '+err.message)}}});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));view=b.dataset.tab;$('#heading').textContent=view==='favorites'?'Избранное':view==='lists'?'Плейлисты':'Поиск музыки';if(view==='favorites')$('#results').innerHTML='<div class="empty">Избранное хранится локально. Реальные карточки появятся после подключения каталога.</div>';if(view==='lists')$('#results').innerHTML='<button class="btn secondary" id="newlist">＋ Создать плейлист</button><div class="empty" style="margin-top:12px">'+(lists.map(esc).join('<br>')||'Плейлистов пока нет')+'</div>';if(view==='search')$('#results').innerHTML='<div class="empty">Введи название композиции.</div>'});
+$('#results').addEventListener('click',e=>{if(e.target.id==='newlist'){let n=prompt('Название плейлиста');if(n){lists.push(n);save();document.querySelector('[data-tab="lists"]').click()}}});
+$('#toggle').onclick=()=>audio.paused?audio.play():audio.pause();audio.onplay=()=>$('#toggle').textContent='Ⅱ';audio.onpause=()=>$('#toggle').textContent='▶';
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script></body></html>
